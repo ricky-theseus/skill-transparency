@@ -1,82 +1,149 @@
-# copilot-transparency
+# Copilot Transparency
 
-> 让 GitHub Copilot 对话中的 AI 透明地报告 Skill 加载和工具使用情况
+> Make AI coding agents transparent: see which skills are loaded and which tools are used — without noise.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-当你在 VS Code 中使用 GitHub Copilot 进行对话式编程时，AI 可能会在后台加载各种 Skill（技能）并使用多种工具。`copilot-transparency` 让你始终了解 AI 在背后做了什么——但以简洁、不打扰的方式。
+A single `SKILL.md` that makes GitHub Copilot (and other AI coding agents) transparently report skill loads and tool usage in every conversation.
 
-## 效果预览
+English | [简体中文](./README.zh.md)
+
+## The Problems
+
+AI coding agents load skills and use tools behind the scenes — but you never see it:
+
+- **Hidden skills:** The agent loads a SKILL.md that changes its behavior, but you don't know it happened.
+- **Invisible tool calls:** Files get created, commands run — but you have to guess which tools were used.
+- **No accountability:** When something goes wrong, there's no trace of what the agent actually did.
+
+## The Solution
+
+Two report lines, in the right places:
+
+| Signal | When | What |
+|--------|------|------|
+| 🔧 **Skill Loaded** | Start of reply | Which skill was loaded and why |
+| 🛠 **Tools Used** | End of task | Which modification tools were called |
+
+## How It Looks
 
 ```
-🔧 已加载 skill: `transparency` — 自动报告 skill 和工具使用
+🔧 Loaded skill: `transparency` — report skill loads and tool usage
 
-... 对话内容 ...
+... normal conversation with code changes ...
 
-🛠 使用的工具
-- create_file — 创建 SKILL.md
-- replace_string_in_file — 修改配置文件
+🛠 Tools used
+- create_file — created src/auth.ts
+- replace_string_in_file — fixed bug in utils.ts
 ```
 
-## 安装
+## Install
 
-### VS Code / GitHub Copilot（工作区级）
+### Claude Code Plugin (recommended)
 
-将此仓库克隆到你的项目，或将 `skills/transparency/` 文件夹复制到项目中的以下任一位置：
+From within Claude Code, first add the marketplace:
+```
+/plugin marketplace add rick/copilot-transparency
+```
+
+Then install the plugin:
+```
+/plugin install copilot-transparency@copilot-transparency
+```
+
+This installs the transparency skill as a Claude Code plugin, available across all your projects.
+
+### GitHub Copilot / VS Code (project-level)
+
+Copy the skill into your project:
 
 ```
 .github/skills/transparency/SKILL.md
-.agents/skills/transparency/SKILL.md
-.claude/skills/transparency/SKILL.md
 ```
 
-### VS Code（用户级，跨工作区）
+Or use any supported location:
+- `.agents/skills/transparency/SKILL.md`
+- `.claude/skills/transparency/SKILL.md`
 
-将 `transparency.instructions.md`（同目录下）复制到：
+### Claude Code (project-level)
 
+Copy [`CLAUDE.md`](CLAUDE.md) into your project root.
+
+### Cursor (project-level)
+
+See **[CURSOR.md](CURSOR.md)** for setup instructions.
+
+### VS Code (user-level, all workspaces)
+
+Copy `transparency.instructions.md` into your VS Code user prompts folder:
 ```
 {{VSCODE_USER_PROMPTS_FOLDER}}/
 ```
 
-> 注意：用户级部署使用 `.instructions.md` 格式而非 `SKILL.md`。
+## Skill List
 
-## Skill 列表
+| Skill | Description |
+|-------|-------------|
+| `transparency` | Auto-reports skill loads (🔧) and tool usage (🛠) in every conversation |
 
-| Skill | 说明 |
-|-------|------|
-| `transparency` | 自动报告 AI 加载了哪些 Skill、使用了哪些关键修改工具 |
+## Compatibility
 
-## 兼容性
-
-| 平台 | 支持 |
-|------|------|
+| Platform | Support |
+|----------|---------|
 | GitHub Copilot (VS Code) | ✅ |
+| Claude Code | ✅ (via `CLAUDE.md`) |
+| Cursor | ✅ (via `CURSOR.md`) |
 | GitHub Copilot (Visual Studio) | ✅ |
-| Claude Code | ✅ (`.claude/skills/`) |
-| Cursor | ✅ (`.cursor/skills/`) |
 
-## 项目结构
+## The Principles in Detail
 
+### 1. Skill Load Reports
+
+**Announce skills as they load. Once per skill.**
+
+When the agent reads a SKILL.md, it starts its reply with:
+> 🔧 Loaded skill: `skill-name` — one-line description
+
+No duplicate reports. No reports if nothing loaded.
+
+### 2. Tool Summaries
+
+**Summarize modification tools after each task.**
+
+When a task completes, the agent adds:
+> 🛠 Tools used
+> - `tool_name` — what it did
+
+Only modification tools — not read-only information gathering.
+
+### 3. No Noise
+
+**Don't report during chat, follow-ups, or after every single tool call.**
+
+The two reports bracket the conversation cleanly — nothing in between.
+
+## How to Know It's Working
+
+- **🔧 appears exactly once per skill** at the start of conversations
+- **🛠 appears once per task** at the end of replies
+- **No reports during** follow-ups, small talk, or short acknowledgements
+- **Information-gathering tools are never listed**
+
+## Customization
+
+Add project-specific reporting rules:
+
+```markdown
+## Project-Specific
+
+- Also report when environment variables are read from .env
+- Include task duration in the tools summary
 ```
-copilot-transparency/
-├── skills/
-│   └── transparency/
-│       └── SKILL.md       # Skill 定义
-├── README.md
-├── EXAMPLES.md
-└── LICENSE
-```
 
-## 设计理念
+## Tradeoff Note
 
-- **一个 Skill 只做一件事**：透明报告
-- **自动生效**：`applyTo: "**"` 确保在所有对话中生效
-- **简洁不打扰**：只在两个时机报告，不刷屏
+These guidelines bias toward **visibility over silence**. Two lines per conversation is the cost. For trivial one-liner interactions with no tool calls, nothing is reported — the skill stays out of the way.
 
-## 许可证
+## License
 
-MIT © 2025
-
-## 贡献
-
-欢迎提交 Issue 和 PR！
+MIT

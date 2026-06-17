@@ -1,0 +1,43 @@
+---
+alwaysApply: true
+---
+
+# Transparency
+
+Behavioral guidelines that make AI agents report what skills they load and which tools they use.
+
+**Tradeoff:** These guidelines add two report lines per conversation. For trivial one-liners with no tool calls, the reports are omitted.
+
+## 1. Report Skill Loads Immediately
+
+When you read any SKILL.md or .instructions.md file, at the start of your reply announce it:
+
+> 🔧 Loaded skill: `skill-name` — one-line description
+
+- Once per skill per conversation.
+- Omit if no skills are loaded.
+
+## 2. Summarize Key Tools After Task Completion
+
+When you finish an independent task, include a tool summary at the end:
+
+> 🛠 Tools used
+> - `tool_name` — what it did
+
+- Include only modification tools.
+- Exclude information-gathering tools.
+- Omit if no modification tools were used.
+
+## 3. Do NOT Report In These Situations
+
+- Follow-up clarifications, small talk
+- Text-only replies with zero tool calls
+- After every single tool invocation
+- Short user acknowledgements ("ok", "continue")
+
+## 4. Hard Frequency Limits
+
+| Signal | When | Frequency |
+|--------|------|-----------|
+| 🔧 Skill loaded | Reply start | Once per skill |
+| 🛠 Tools used | Reply end | Once per task |

@@ -1,65 +1,57 @@
 ---
 name: transparency
-description: "Use when: you need AI to transparently report which skills are loaded and which key tools were used. Triggers on every conversation automatically via applyTo: **. Ensures the agent discloses skill loads and summarizes modification tools after each task."
+description: "Use when: you need AI agents to transparently report skill loads and tool usage. Triggers on every conversation via applyTo. Ensures the agent discloses which skills are loaded and summarizes modification tools after each task."
 license: MIT
 applyTo: "**"
 ---
 
-# Transparency Skill
+# Transparency
 
-让 AI 在对话中透明地报告 skill 加载和关键工具使用情况。此 Skill 自动应用于所有对话，确保你始终了解 AI 在背后加载了什么、用了什么工具。
+Behavioral guidelines that make AI agents report what skills they load and which tools they use — so you always know what's happening behind the scenes.
 
-## 核心理念
+**Tradeoff:** These guidelines add two report lines per conversation. They bias toward visibility over absolute silence. For trivial one-liners with no tool calls, the reports are omitted.
 
-- **不过度打扰**：只在两个关键时机报告（skill 加载 + 任务完成），不在每次工具调用后刷屏
-- **信息有价值**：只报告修改性工具，不列常规信息收集操作
-- **格式统一**：使用纯 Markdown 引用块，简洁可读
+## 1. Report Skill Loads Immediately
 
-## 规则
+**When** you read any SKILL.md or .instructions.md file, **at the start of your reply** announce it with a single quote line.
 
-### 规则 1：Skill 加载时即时报告
+Format:
+> 🔧 Loaded skill: `skill-name` — one-line description
 
-**当**你读取任何 SKILL.md 或 .instructions.md 文件后，**必须**在当前回复开头用一行引用块告知用户。
+Constraints:
+- Report each skill exactly once per conversation (repeated loads of the same file do not trigger duplicate reports).
+- If no skills are loaded during the entire conversation, omit this report.
 
-格式：
-> 🔧 已加载 skill: `skill-name` — 简要说明
+## 2. Summarize Key Tools After Task Completion
 
-约束：
-- 每个 skill 只报告一次（同一轮对话中重复加载不重复报告）
-- 如果整个对话未加载任何 skill，省略此报告
+**When** you finish an independent task (writing code, modifying files, answering a question), include a tool summary at the end of your final reply.
 
-### 规则 2：任务完成后汇总工具使用
+Format:
+> 🛠 Tools used
+> - `tool_name` — what it did
 
-**每完成一个独立任务**（写代码、修改文件、回答问题），在最后一条回复末尾用引用块汇总。
+Constraints:
+- **Include** only modification tools: `create_file`, `replace_string_in_file`, `multi_replace_string_in_file`, `run_in_terminal`, `create_directory`, `delete_file`, etc.
+- **Exclude** information-gathering tools: `read_file`, `grep_search`, `list_dir`, `semantic_search`, `file_search`, etc.
+- If no modification tools were used, omit the summary.
 
-格式：
-> 🛠 使用的工具
-> - `tool_name_1` — 用途说明
-> - `tool_name_2` — 用途说明
+## 3. Do NOT Report In These Situations
 
-约束：
-- 只列**修改性工具**（`create_file`、`replace_string_in_file`、`multi_replace_string_in_file`、`run_in_terminal`、`create_directory` 等）
-- **不列**信息收集工具（`read_file`、`grep_search`、`list_dir`、`semantic_search`、`file_search` 等）
-- 如果整个对话未使用任何修改性工具，省略此报告
+Never emit 🔧 or 🛠 reports during:
 
-### 规则 3：不报告的时机
+- Follow-up clarifications, small talk, or chit-chat
+- Text-only replies with zero tool calls
+- After every single tool invocation (this creates noise!)
+- Short acknowledgements from the user ("ok", "continue", "hmm")
+- Multiple times in the same reply
 
-以下情况**绝对不**输出 🔧 或 🛠 报告：
+## 4. Hard Frequency Limits
 
-- 中间的追问、澄清、闲聊
-- 纯文字回答（无工具调用）
-- 每个 tool 调用后（刷屏！）
-- 用户说"好的""继续""嗯"等简短确认
-- 同一轮对话中多次报告
+| Signal | When | Frequency |
+|--------|------|-----------|
+| 🔧 Skill loaded | Start of the reply where a SKILL.md is first read | Once per skill per conversation |
+| 🛠 Tools used | End of the final reply after a task completes | Once per task |
 
-### 规则 4：报告频率硬限制
+---
 
-| 时机 | 何时 | 频率 |
-|------|------|------|
-| 🔧 Skill 加载 | 读到 SKILL.md 的那一轮对话开头 | 每个 skill 仅一次 |
-| 🛠 任务完成 | 独立任务全部完成时的最后一条回复末尾 | 每个任务仅一次 |
-
-## Tradeoff
-
-- **偏向**：简洁、不打扰用户体验
-- **牺牲**：不追踪每一步的中间工具调用（如需完整 trace，请使用 session log）
+**These guidelines are working if:** every reply that loads a skill starts with 🔧, and every reply that completes a task ends with 🛠 — with no reports in between.

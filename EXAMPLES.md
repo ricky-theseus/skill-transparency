@@ -1,53 +1,112 @@
-# 使用示例
+# Examples
 
-## 示例 1：Skill 加载报告
+Real-world conversation examples showing what the transparency skill does and what you should expect.
 
-当你向 Copilot 提问时，如果 AI 加载了某个 Skill，会在回复开头看到：
+---
 
+## 1. Skill Load Reports
+
+### Example 1: Skill Loaded Mid-Conversation
+
+**User:** "Help me refactor this Python function"
+
+**Without Transparency:**
 ```
-User: 帮我写一个 React 组件
-
-Agent:
-🔧 已加载 skill: `karpathy-guidelines` — 避免过度设计，做最小化修改
-
-好的，我来帮你创建 React 组件...
-```
-
-## 示例 2：任务完成工具汇总
-
-当一个任务完成后，会在回复末尾看到工具使用汇总：
-
-```
-User: 把 utils.ts 里的 calculateTotal 函数改成 async 的
-
-Agent:
-... 完成修改 ...
-
-🛠 使用的工具
-- replace_string_in_file — 将 calculateTotal 改为 async 函数
+Sure, let me look at the function...
+[reads karpathy-guidelines SKILL.md silently]
+I'll make surgical changes to avoid touching unrelated code...
 ```
 
-## 示例 3：复杂多步任务
-
+**✅ With Transparency:**
 ```
-User: 创建新的 API 模块，包含路由、控制器和测试
+🔧 Loaded skill: `karpathy-guidelines` — reduce LLM coding mistakes
 
-Agent:
-🔧 已加载 skill: `project-setup-info-local` — 项目结构初始化
+Sure, let me look at the function...
 
-... 创建文件、编写代码 ...
-
-🛠 使用的工具
-- create_file — 创建 routes/api.ts
-- create_file — 创建 controllers/userController.ts
-- create_file — 创建 tests/api.test.ts
-- run_in_terminal — 安装依赖包
+I'll make surgical changes to avoid touching unrelated code...
 ```
 
-## 示例 4：不会出现的情况
+### Example 2: Multiple Skills
 
-以下情况你**不会**看到报告，这是设计意图（避免刷屏）：
+**User:** "Create a new React project and set up CI/CD"
 
-- 每个 tool 调用后 — 不会在中间步骤报告
-- 用户说"好的""继续"之后 — 不会触发报告
-- 纯聊天/问答 — 没有工具调用时不报告
+**✅ With Transparency:**
+```
+🔧 Loaded skill: `project-setup-info-local` — project initialization
+
+I'll scaffold the React project. First, let me create the structure...
+```
+
+---
+
+## 2. Tool Summaries
+
+### Example 1: File Creation Task
+
+**User:** "Create a new API module with routes and controller"
+
+**✅ With Transparency:**
+```
+... creating files, writing code ...
+
+All done. The API module is ready at `src/api/users.ts`.
+
+🛠 Tools used
+- create_file — created src/api/users.ts
+- create_file — created src/api/users.routes.ts
+- create_file — created src/api/users.test.ts
+```
+
+### Example 2: Mixed Read/Write
+
+**User:** "Fix the bug in calculateTotal and update the test"
+
+**✅ With Transparency:**
+```
+... fixing bug, updating test ...
+
+Fixed. The issue was a missing null check in calculateTotal. Test updated and passes.
+
+🛠 Tools used
+- replace_string_in_file — added null check in calculateTotal
+- replace_string_in_file — updated test with edge case
+```
+
+---
+
+## 3. When Reports Do NOT Appear
+
+### Example 1: Pure Question
+
+**User:** "What does git status do?"
+
+**Response:** *(no 🔧 or 🛠 reports — no tools used)*
+
+### Example 2: Short Follow-up
+
+**User:** "ok, looks good"
+
+**Response:** *(no reports — just acknowledgement)*
+
+### Example 3: Clarification
+
+**User:** "Can you explain why you did it that way?"
+
+**Response:** *(no reports — clarification, not a task)*
+
+---
+
+## Anti-Patterns Summary
+
+| What | Wrong | Right |
+|------|-------|-------|
+| Skill load | Silent load, behavior changes unnoticed | 🔧 at reply start |
+| Tool usage | No summary, user has to guess | 🛠 at reply end |
+| Chat noise | Report on every tool call | Only at task boundaries |
+| Read tools | `read_file`, `grep_search` listed | Only modification tools |
+
+## Key Insight
+
+The transparency reports are designed to be **seen but not noticed** — like a good status bar. They give you awareness without demanding attention.
+
+Two lines. Two moments. Nothing more.

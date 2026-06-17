@@ -1,0 +1,29 @@
+{
+  "name": "copilot-transparency",
+  "id": "copilot-transparency",
+  "owner": {
+    "name": "rick"
+  },
+  "metadata": {
+    "description": "Make AI agents transparent: report skill loads and tool usage in every conversation",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "copilot-transparency",
+      "source": "./",
+      "description": "Transparency skill: auto-reports skill loads (🔧) and tool usage (🛠) — two lines per conversation, no noise",
+      "version": "1.0.0",
+      "author": {
+        "name": "rick"
+      },
+      "keywords": [
+        "transparency",
+        "skill-trace",
+        "tool-reporting",
+        "copilot"
+      ],
+      "category": "workflow"
+    }
+  ]
+}
