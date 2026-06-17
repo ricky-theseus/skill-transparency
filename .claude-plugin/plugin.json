@@ -1,5 +1,5 @@
 {
-  "name": "copilot-transparency",
+  "name": "skill-transparency",
   "description": "Make AI coding agents transparent: report which skills are loaded and which modification tools are used in every conversation.",
   "version": "1.0.0",
   "author": {

@@ -1,4 +1,4 @@
-# Copilot Transparency
+# Skill Transparency
 
 > 让 AI 编程助手透明化：查看加载了哪些 Skill、使用了哪些工具 —— 干净不打扰。
 
@@ -43,12 +43,12 @@ AI 编程助手在后台加载 Skill、调用工具 —— 但你完全看不到
 
 在 Claude Code 中，首先添加插件市场：
 ```
-/plugin marketplace add rick/copilot-transparency
+/plugin marketplace add rick/skill-transparency
 ```
 
 然后安装插件：
 ```
-/plugin install copilot-transparency@copilot-transparency
+/plugin install skill-transparency@skill-transparency
 ```
 
 这会将 transparency skill 安装为 Claude Code 插件，在你所有项目中可用。

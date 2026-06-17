@@ -1,6 +1,6 @@
 {
-  "name": "copilot-transparency",
-  "id": "copilot-transparency",
+  "name": "skill-transparency",
+  "id": "skill-transparency",
   "owner": {
     "name": "rick"
   },
@@ -10,7 +10,7 @@
   },
   "plugins": [
     {
-      "name": "copilot-transparency",
+      "name": "skill-transparency",
       "source": "./",
       "description": "Transparency skill: auto-reports skill loads (🔧) and tool usage (🛠) — two lines per conversation, no noise",
       "version": "1.0.0",

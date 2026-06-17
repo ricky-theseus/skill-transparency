@@ -1,4 +1,4 @@
-# Copilot Transparency
+# Skill Transparency
 
 > Make AI coding agents transparent: see which skills are loaded and which tools are used — without noise.
 
@@ -43,12 +43,12 @@ Two report lines, in the right places:
 
 From within Claude Code, first add the marketplace:
 ```
-/plugin marketplace add rick/copilot-transparency
+/plugin marketplace add rick/skill-transparency
 ```
 
 Then install the plugin:
 ```
-/plugin install copilot-transparency@copilot-transparency
+/plugin install skill-transparency@skill-transparency
 ```
 
 This installs the transparency skill as a Claude Code plugin, available across all your projects.
