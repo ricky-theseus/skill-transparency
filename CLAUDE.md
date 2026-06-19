@@ -31,6 +31,10 @@ When you finish an independent task, end with:
 - After every single tool call
 - Short user acknowledgements ("ok", "continue")
 
+## 3a. User Override (Escape Hatch)
+
+If the user explicitly says "no report", "skip transparency", or "don't report this time", omit 🔧 and 🛠 for **that task only**. Resume on the next task.
+
 ## 4. Hard Frequency Limits
 
 | Signal | When | Frequency |

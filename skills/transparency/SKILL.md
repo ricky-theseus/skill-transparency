@@ -45,6 +45,13 @@ Never emit 🔧 or 🛠 reports during:
 - Short acknowledgements from the user ("ok", "continue", "hmm")
 - Multiple times in the same reply
 
+## 3a. User Override (Escape Hatch)
+
+If the user explicitly says "no report", "skip transparency", or "don't report this time" in their message, omit both 🔧 and 🛠 reports **for that task only**. Resume normal reporting on the next task.
+
+- The override is per-task, not permanent. Do not carry it across conversations.
+- The user does not need to re-enable it — transparency resumes automatically.
+
 ## 4. Hard Frequency Limits
 
 | Signal | When | Frequency |

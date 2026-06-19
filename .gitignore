@@ -1,0 +1,15 @@
+# Temporary / draft files
+*.tmp
+*.draft
+反馈.md
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.idea/
+*.swp
+*.swo
+*~

@@ -41,6 +41,13 @@ I'll scaffold the React project. First, let me create the structure...
 
 ## 2. Tool Summaries
 
+> 💡 **Tool names differ by platform:**
+> - **GitHub Copilot:** `create_file`, `replace_string_in_file`, `run_in_terminal`
+> - **Claude Code:** `Write`, `Edit`, `Bash`
+> - **Cursor:** `create_file`, `replace_string_in_file`, `run_in_terminal`
+>
+> The examples below use Copilot names. The format (🔧 and 🛠) is identical across platforms.
+
 ### Example 1: File Creation Task
 
 **User:** "Create a new API module with routes and controller"

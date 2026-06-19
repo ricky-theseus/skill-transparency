@@ -12,7 +12,7 @@ This project includes a **Cursor project rule** so the transparency guidelines a
 
 **Cursor (recommended):** Copy [`.cursor/rules/transparency.mdc`](.cursor/rules/transparency.mdc) into that project's `.cursor/rules/` directory (create the folders if needed).
 
-**Other tools:** If a stack only supports a root instruction file, copy [`CLAUDE.md`](CLAUDE.md) into that project instead (or merge its contents into your existing instructions).
+**Other tools:** If a stack only supports a root instruction file, copy [`CLAUDE.md`](CLAUDE.md) into that project instead (or merge its contents into your existing instructions). Note: CLAUDE.md uses Claude Code tool names (`Write`, `Edit`, `Bash`); if your tool uses different names, adapt accordingly — the four principles are platform-agnostic.
 
 ## Claude Code vs Cursor
 
