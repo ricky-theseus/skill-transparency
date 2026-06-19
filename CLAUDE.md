@@ -20,8 +20,8 @@ When you finish an independent task, end with:
 > 🛠 Tools used
 > - `tool_name` — what it did
 
-- Include only modification tools: `write_to_file`, `replace_in_file`, `execute_command`, etc.
-- Exclude read-only tools: `read_file`, `search_content`, `list_files`, `search_file`, etc.
+- Include only modification tools: `Write`, `Edit`, `Bash`, etc.
+- Exclude read-only tools: `Read`, `Grep`, `Glob`, etc.
 - Omit if no modification tools were used.
 
 ## 3. Do NOT Report In These Situations
